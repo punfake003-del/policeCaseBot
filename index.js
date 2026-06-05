@@ -4,6 +4,7 @@ require('dotenv').config();
 const { memberMap, preloadMembers } = require('./utils/helpers');
 const { countCase, countSelf } = require('./commands/caseStats');
 const { handlePlay, handleSkip, handleLeave } = require('./commands/music_sc');
+const { startScheduler } = require('./utils/scheduler');
 
 // ===== CONFIG =====
 const TOKEN = process.env.DISCORD_TOKEN;
@@ -90,3 +91,6 @@ process.on('unhandledRejection', (error) => {
 
 // ===== LOGIN =====
 client.login(TOKEN);
+
+// ===== START CRON SCHEDULER =====
+startScheduler();
